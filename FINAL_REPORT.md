@@ -193,23 +193,23 @@ node fix-response-helper.js
 ```env
 # Admin account
 ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=admin123
+ADMIN_PASSWORD=your_admin_password_here
 
 # JWT
-JWT_SECRET=supersecretkey123
+JWT_SECRET=your_jwt_secret_here
 JWT_EXPIRES_IN=7d
 
 # Database
 DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
-DB_PASSWORD=@Bin04042004
+DB_PASSWORD=your_db_password_here
 DB_NAME=fashion_db
 
 # Cloudinary
-CLOUDINARY_CLOUD_NAME=djdvwysky
-CLOUDINARY_API_KEY=987937421525533
-CLOUDINARY_API_SECRET=Je0MDAAHa7kV2_2IVbb_3aF08GA
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
 ```
 
 ### ⚠️ **LƯU Ý BẢO MẬT:**
