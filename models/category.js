@@ -1,0 +1,41 @@
+'use strict';
+const {
+  Model
+} = require('sequelize');
+module.exports = (sequelize, DataTypes) => {
+  class Category extends Model {
+    /**
+     * Helper method for defining associations.
+     * This method is not a part of Sequelize lifecycle.
+     * The `models/index` file will call this method automatically.
+     */
+    static associate(models) {
+      // Category has many Products
+      Category.hasMany(models.Product, {
+        foreignKey: 'categoryId',
+        as: 'products'
+      });
+
+      // Self-referencing associations for parent/child categories
+      Category.belongsTo(models.Category, {
+        foreignKey: 'parentId',
+        as: 'parent'
+      });
+
+      Category.hasMany(models.Category, {
+        foreignKey: 'parentId',
+        as: 'children'
+      });
+    }
+  }
+  Category.init({
+    name: DataTypes.STRING,
+    parentId: DataTypes.INTEGER
+  }, {
+    timestamps: false,
+    sequelize,
+    modelName: 'Category',
+    tableName: 'categories',
+  });
+  return Category;
+};
